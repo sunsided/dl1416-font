@@ -94,7 +94,7 @@ fn native_or_extended(c: char) -> Option<&'static [Segment]> {
     let segs: &'static [Segment] = match c {
         // Native punctuation (0x20..=0x2F).
         ' ' => &[],
-        '!' => &[A2, B, D1, J], // Top-right triangle (A2, B, J) over the bottom-left bar.
+        '!' => &[A2, D1, I, J], // Top-right triangle (A2, I, J) over the bottom-left bar.
         '"' => &[I, B],
         '#' => &[G1, G2, I, L, B, E],
         '$' => &[A1, A2, F, G1, G2, C, D1, D2, I, L],
