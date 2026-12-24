@@ -161,7 +161,7 @@ fn native_or_extended(c: char) -> Option<&'static [Segment]> {
         '_' => &[D1, D2],
         // Designed extension (0x60..=0x7F).
         '`' => &[H],
-        'a' => &[G1, G2, C, E, D1, D2],
+        'a' => &[G1, E, D1, D2, K], // Open lower loop with a tail, so it is not a lowercase 'o'.
         'b' => &[F, E, G1, G2, C, D1, D2],
         'c' => &[G1, G2, E, D1, D2],
         'd' => &[B, C, G1, G2, E, D1, D2],
