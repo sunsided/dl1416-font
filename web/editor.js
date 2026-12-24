@@ -18,8 +18,9 @@
   // Font space has y up; SVG has y down.
   const flipY = (y) => MARGIN + GLYPH_TOP - y;
 
-  // DL2416 decimal point: a dot at the bottom-right, outside the glyph box.
-  const DP = { cx: 472, cy: flipY(55), r: 26 };
+  // DL2416 decimal point: a dot in the lower-center-right gap, between the
+  // center stem (L), the lower-right diagonal (K), and the bottom-right bar (D2).
+  const DP = { cx: 318, cy: flipY(125), r: 24 };
 
   const pad = document.getElementById("pad");
   const outEl = document.getElementById("out");
