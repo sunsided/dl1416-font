@@ -1,0 +1,46 @@
+name: Build fonts and publish a release
+
+# On a version tag (v*), build the four font files and attach them to a
+# GitHub Release for that tag.
+on:
+  push:
+    tags:
+      - 'v*'
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: 'Existing tag to build and release'
+        required: true
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.inputs.tag || github.ref }}
+
+      - name: Install Rust
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache cargo
+        uses: Swatinem/rust-cache@v2
+
+      - name: Build the font files
+        run: cargo run --release -p dl1416-cli -- font --out dist
+
+      - name: Publish the release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: ${{ github.event.inputs.tag || github.ref_name }}
+          files: |
+            dist/DL1416.ttf
+            dist/DL1416.woff
+            dist/DL1416.woff2
+            dist/DL1416.otf
+          fail_on_unmatched_files: true
+          generate_release_notes: true
