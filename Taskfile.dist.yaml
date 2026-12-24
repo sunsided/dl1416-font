@@ -1,0 +1,123 @@
+version: '3'
+
+# Tasks for the DL1416 font workspace. Run `task` to list them.
+
+vars:
+  DIST: '{{.DIST | default "dist"}}'
+  PORT: '{{.PORT | default "8000"}}'
+
+tasks:
+  default:
+    cmds:
+      - task --list --sort=none
+    silent: true
+
+  build:
+    desc: Build the whole workspace and all targets
+    preconditions:
+      - sh: command -v cargo
+        msg: "cargo not found — install Rust from https://rustup.rs/"
+    cmds:
+      - cargo build --workspace --all-targets
+
+  test:
+    desc: Run the test suite
+    preconditions:
+      - sh: command -v cargo
+        msg: "cargo not found — install Rust from https://rustup.rs/"
+    cmds:
+      - cargo test --workspace {{.CLI_ARGS}}
+
+  fmt:
+    desc: Format all code
+    aliases: [format]
+    preconditions:
+      - sh: command -v cargo
+        msg: "cargo not found — install Rust from https://rustup.rs/"
+    cmds:
+      - cargo fmt --all
+
+  lint:
+    desc: Lint with clippy, warnings denied
+    preconditions:
+      - sh: command -v cargo
+        msg: "cargo not found — install Rust from https://rustup.rs/"
+    cmds:
+      - cargo clippy --all-targets -- -D warnings
+
+  lint:fix:
+    desc: Apply clippy's automatic fixes
+    aliases: [fix]
+    preconditions:
+      - sh: command -v cargo
+        msg: "cargo not found — install Rust from https://rustup.rs/"
+    cmds:
+      - cargo clippy --fix --all-targets --allow-dirty --allow-staged -- -D warnings
+
+  check:
+    desc: Run all static checks (format check and lint)
+    preconditions:
+      - sh: command -v cargo
+        msg: "cargo not found — install Rust from https://rustup.rs/"
+    cmds:
+      - cargo fmt --all --check
+      - cargo clippy --all-targets -- -D warnings
+
+  ci:
+    desc: Full CI sequence (static checks then tests)
+    cmds:
+      - task: check
+      - task: test
+
+  docs:
+    desc: Build the API docs, private items included
+    preconditions:
+      - sh: command -v cargo
+        msg: "cargo not found — install Rust from https://rustup.rs/"
+    cmds:
+      - cargo doc --no-deps --document-private-items
+
+  docs:open:
+    desc: Build and open the API docs
+    cmds:
+      - cargo doc --no-deps --document-private-items --open
+
+  font:
+    desc: Generate the TTF, WOFF, WOFF2, and OTF files into DIST (default dist/)
+    preconditions:
+      - sh: command -v cargo
+        msg: "cargo not found — install Rust from https://rustup.rs/"
+    cmds:
+      - cargo run -q -p dl1416-cli -- font --out {{.DIST}} {{.CLI_ARGS}}
+
+  web:
+    desc: Regenerate the web app's segment and ROM data (web/segments.js)
+    preconditions:
+      - sh: command -v cargo
+        msg: "cargo not found — install Rust from https://rustup.rs/"
+    cmds:
+      - cargo run -q -p dl1416-cli -- web --out web/segments.js {{.CLI_ARGS}}
+
+  render:
+    desc: 'Render text to a glowing SVG. Usage: task render -- "HELLO" --out out.svg'
+    preconditions:
+      - sh: command -v cargo
+        msg: "cargo not found — install Rust from https://rustup.rs/"
+    cmds:
+      - cargo run -q -p dl1416-cli -- render {{.CLI_ARGS}}
+
+  serve:
+    desc: Serve the web app locally on PORT (default 8000)
+    deps: [web]
+    preconditions:
+      - sh: command -v python3
+        msg: "python3 not found — install Python 3 to serve the web app"
+    cmds:
+      - python3 -m http.server {{.PORT}} --directory web
+
+  clean:
+    desc: Remove build output
+    status:
+      - test ! -d target
+    cmds:
+      - cargo clean
