@@ -1,0 +1,242 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>DL1416 segment editor</title>
+    <link rel="stylesheet" href="style.css" />
+    <style>
+      /* Editor-specific styles. The main glow lives in style.css; here the
+         priority is a clear, clickable segment so shapes are easy to pick. */
+      .editor {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 2rem;
+        align-items: flex-start;
+        justify-content: center;
+      }
+
+      .pad {
+        background: var(--bg, #0a0708);
+        border: 1px solid #2a1512;
+        border-radius: 14px;
+        padding: 1.2rem;
+        box-shadow: inset 0 0 60px #000;
+      }
+
+      .pad svg {
+        width: min(74vw, 340px);
+        height: auto;
+        display: block;
+      }
+
+      /* Clickable segments. Off is dim but visible; on glows red. */
+      .seg {
+        cursor: pointer;
+        fill: #2a0d08;
+        stroke: #130503;
+        stroke-width: 2;
+        transition: fill 0.08s ease;
+      }
+
+      .seg:hover {
+        fill: #5a1a10;
+      }
+
+      .seg.lit {
+        fill: #ff5a3c;
+        filter: drop-shadow(0 0 3px #ffcdbd) drop-shadow(0 0 8px #ff2412)
+          drop-shadow(0 0 18px #ff2412);
+      }
+
+      .seg-label {
+        fill: #9a8f8c;
+        font: 600 30px/1 ui-monospace, "SFMono-Regular", Menlo, monospace;
+        text-anchor: middle;
+        dominant-baseline: middle;
+        pointer-events: none;
+        user-select: none;
+      }
+
+      .seg.lit + .seg-label,
+      .dp.lit + .dp-label {
+        fill: #ffd9cc;
+      }
+
+      #pad.no-labels .seg-label {
+        display: none;
+      }
+
+      .dp {
+        cursor: pointer;
+        fill: #2a0d08;
+        stroke: #130503;
+        stroke-width: 2;
+      }
+
+      .dp:hover {
+        fill: #5a1a10;
+      }
+
+      .dp.lit {
+        fill: #ff5a3c;
+        filter: drop-shadow(0 0 4px #ffcdbd) drop-shadow(0 0 10px #ff2412);
+      }
+
+      .dp-label {
+        fill: #9a8f8c;
+        font: 600 26px/1 ui-monospace, monospace;
+        text-anchor: middle;
+        dominant-baseline: middle;
+        pointer-events: none;
+      }
+
+      .panel {
+        min-width: 280px;
+        max-width: 420px;
+        text-align: left;
+      }
+
+      .out {
+        background: #120807;
+        border: 1px solid #2a1512;
+        border-radius: 10px;
+        padding: 0.9rem 1rem;
+        font: 500 0.95rem/1.7 ui-monospace, "SFMono-Regular", Menlo, monospace;
+        color: #e9ded9;
+        word-break: break-all;
+      }
+
+      .out .k {
+        color: #a07a72;
+      }
+
+      .out .rust {
+        color: #ff8a6c;
+      }
+
+      .copy {
+        margin-left: 0.5rem;
+        font-size: 0.78rem;
+        padding: 0.1rem 0.5rem;
+        cursor: pointer;
+        background: #2a1512;
+        color: #e9ded9;
+        border: 1px solid #40201a;
+        border-radius: 6px;
+      }
+
+      .grid {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 0.35rem;
+        margin-top: 1rem;
+      }
+
+      .chip {
+        display: flex;
+        justify-content: space-between;
+        gap: 0.4rem;
+        padding: 0.3rem 0.5rem;
+        border: 1px solid #2a1512;
+        border-radius: 7px;
+        background: #130807;
+        color: #9a8f8c;
+        font: 600 0.82rem/1 ui-monospace, monospace;
+        cursor: pointer;
+        user-select: none;
+      }
+
+      .chip .b {
+        color: #6f5651;
+        font-weight: 400;
+      }
+
+      .chip.lit {
+        background: #3a120b;
+        color: #ffd9cc;
+        border-color: #7a2a1c;
+      }
+
+      .chip.lit .b {
+        color: #ffb49c;
+      }
+
+      .toolbar {
+        margin-top: 1rem;
+        display: flex;
+        gap: 0.6rem;
+        flex-wrap: wrap;
+        align-items: center;
+        font-size: 0.85rem;
+      }
+
+      .toolbar button {
+        cursor: pointer;
+        background: #2a1512;
+        color: #e9ded9;
+        border: 1px solid #40201a;
+        border-radius: 7px;
+        padding: 0.35rem 0.7rem;
+        font: inherit;
+      }
+
+      .toolbar label {
+        color: #c8bbb6;
+        display: inline-flex;
+        gap: 0.3rem;
+        align-items: center;
+      }
+
+      .backlink {
+        display: inline-block;
+        margin-top: 1.2rem;
+        color: #a07a72;
+      }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>DL1416 segment editor</h1>
+      <p class="tagline">
+        Click the segments (and the DL2416 dot) to read off the bit order
+      </p>
+
+      <div class="editor">
+        <div class="pad">
+          <svg id="pad" xmlns="http://www.w3.org/2000/svg" aria-label="Segment pad"></svg>
+        </div>
+
+        <div class="panel">
+          <div class="out" id="out"></div>
+          <div class="grid" id="grid"></div>
+          <div class="toolbar">
+            <button id="clear" type="button">Clear</button>
+            <button id="all" type="button">All</button>
+            <label><input type="checkbox" id="labels" checked /> labels</label>
+            <label><input type="checkbox" id="dp" /> DL2416 dot</label>
+          </div>
+          <a class="backlink" href="index.html">&larr; back to the display</a>
+        </div>
+      </div>
+    </main>
+
+    <!--
+      Load the generated segment data (window.DL1416_DATA) then the editor,
+      cache-busted so a reload always uses the latest geometry.
+    -->
+    <script>
+      (function () {
+        var v = "?v=" + Date.now();
+        var data = document.createElement("script");
+        data.src = "segments.js" + v;
+        data.onload = function () {
+          var app = document.createElement("script");
+          app.src = "editor.js" + v;
+          document.body.appendChild(app);
+        };
+        document.body.appendChild(data);
+      })();
+    </script>
+  </body>
+</html>
