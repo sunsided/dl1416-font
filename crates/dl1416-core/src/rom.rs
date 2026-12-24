@@ -128,7 +128,7 @@ fn native_or_extended(c: char) -> Option<&'static [Segment]> {
         '@' => &[A1, A2, B, C, D1, D2, E, F, G1, I],
         // Uppercase letters (0x41..=0x5A).
         'A' => &[A1, A2, B, C, E, F, G1, G2],
-        'B' => &[A1, A2, B, C, D1, D2, E, F, G1, G2],
+        'B' => &[A1, A2, B, C, D1, D2, G1, G2, I, L],
         'C' => &[A1, A2, F, E, D1, D2],
         'D' => &[A1, A2, B, C, D1, D2, I, L],
         'E' => &[A1, A2, F, E, G1, G2, D1, D2],
