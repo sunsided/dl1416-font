@@ -170,10 +170,10 @@ fn native_or_extended(c: char) -> Option<&'static [Segment]> {
         'g' => &[A1, A2, B, C, F, G1, G2, D1, D2],
         'h' => &[F, E, G1, G2, C],
         'i' => &[L],
-        'j' => &[C, D1, D2, E],
+        'j' => &[C, D1, D2], // No left edge (E), so it reads as lowercase 'j'.
         'k' => &[F, E, G1, J, K],
         'l' => &[F, E],
-        'm' => &[F, E, B, C, H, J],
+        'm' => &[C, E, K, M], // Lower verticals and diagonals form a small 'm'.
         'n' => &[E, G1, G2, C],
         'o' => &[G1, G2, C, E, D1, D2],
         'p' => &[A1, A2, B, F, E, G1, G2],
