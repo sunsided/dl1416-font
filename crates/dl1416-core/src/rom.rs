@@ -173,7 +173,7 @@ fn native_or_extended(c: char) -> Option<&'static [Segment]> {
         'j' => &[C, D1, D2], // No left edge (E), so it reads as lowercase 'j'.
         'k' => &[F, E, G1, J, K],
         'l' => &[F, E],
-        'm' => &[C, E, K, M], // Lower verticals and diagonals form a small 'm'.
+        'm' => &[C, E, G1, G2, L], // Three legs (E, L, C) under the middle bar read as 'm'.
         'n' => &[E, G1, G2, C],
         'o' => &[G1, G2, C, E, D1, D2],
         'p' => &[A1, A2, B, F, E, G1, G2],
@@ -183,7 +183,7 @@ fn native_or_extended(c: char) -> Option<&'static [Segment]> {
         't' => &[F, E, G1, G2, D1],
         'u' => &[E, C, D1, D2],
         'v' => &[F, E, M, J],
-        'w' => &[F, E, B, C, M, K],
+        'w' => &[C, E, K, M], // Lower V (M, K) with outer verticals reads as lowercase 'w'.
         'x' => &[H, J, K, M],
         'y' => &[F, B, G1, G2, C, D2, L],
         'z' => &[A1, A2, J, M, D1, D2],
