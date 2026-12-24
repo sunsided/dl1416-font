@@ -1,0 +1,20 @@
+[workspace]
+resolver = "2"
+members = ["crates/dl1416-core", "crates/dl1416-cli"]
+
+[workspace.package]
+version = "0.1.0"
+edition = "2021"
+license = "EUPL-1.2"
+repository = "https://github.com/sunsided/dl1416-font"
+rust-version = "1.75"
+
+[workspace.lints.clippy]
+pedantic = { level = "warn", priority = -1 }
+mod_module_files = "deny"
+
+[workspace.dependencies]
+dl1416-core = { path = "crates/dl1416-core", version = "0.1.0" }
+flate2 = "1.0"
+brotli = "7.0"
+ttf-parser = "0.25"

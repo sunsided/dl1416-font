@@ -1,0 +1,18 @@
+[package]
+name = "dl1416-core"
+description = "Segment geometry, character ROM, and font encoders for the DL1416 16-segment display."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[dependencies]
+flate2.workspace = true
+brotli.workspace = true
+
+[dev-dependencies]
+ttf-parser.workspace = true
+
+[lints]
+workspace = true

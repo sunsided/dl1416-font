@@ -1,0 +1,18 @@
+[package]
+name = "dl1416-cli"
+description = "Command-line tool to generate DL1416 fonts, render glowing SVGs, and export web data."
+version.workspace = true
+edition.workspace = true
+license.workspace = true
+repository.workspace = true
+rust-version.workspace = true
+
+[[bin]]
+name = "dl1416"
+path = "src/main.rs"
+
+[dependencies]
+dl1416-core.workspace = true
+
+[lints]
+workspace = true
