@@ -167,7 +167,7 @@ fn native_or_extended(c: char) -> Option<&'static [Segment]> {
         'd' => &[B, C, G1, G2, E, D1, D2],
         'e' => &[E, G1, D1, M], // Lowercase 'c' shape with a diagonal, so it reads as 'e'.
         'f' => &[A1, A2, F, E, G1, G2],
-        'g' => &[A1, A2, B, C, F, G1, G2, D1, D2],
+        'g' => &[A1, A2, B, C, D2, F, G1, G2, K], // Lowercase 'y' tail (C, D2, K) with a closed top loop.
         'h' => &[F, E, G1, G2, C],
         'i' => &[L],
         'j' => &[C, D1, D2], // No left edge (E), so it reads as lowercase 'j'.
