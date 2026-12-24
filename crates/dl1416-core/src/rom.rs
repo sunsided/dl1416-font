@@ -95,12 +95,12 @@ fn native_or_extended(c: char) -> Option<&'static [Segment]> {
         // Native punctuation (0x20..=0x2F).
         ' ' => &[],
         '!' => &[D1], // Bottom-left half bar on the real DL1416 (no dot), like '.'.
-        '"' => &[F, B],
+        '"' => &[I, B],
         '#' => &[G1, G2, I, L, B, E],
         '$' => &[A1, A2, F, G1, G2, C, D1, D2, I, L],
         '%' => &[J, M, F, C],
         '&' => &[A1, A2, F, H, G1, E, D1, D2, K],
-        '\'' => &[I],
+        '\'' => &[J],
         '*' => &[G1, G2, I, L, H, J, K, M],
         '+' => &[G1, G2, I, L],
         ',' => &[M],
