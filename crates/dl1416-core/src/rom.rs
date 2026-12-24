@@ -94,7 +94,7 @@ fn native_or_extended(c: char) -> Option<&'static [Segment]> {
     let segs: &'static [Segment] = match c {
         // Native punctuation (0x20..=0x2F).
         ' ' => &[],
-        '!' => &[D1], // Bottom-left half bar on the real DL1416 (no dot), like '.'.
+        '!' => &[A2, B, D1, J], // Top-right triangle (A2, B, J) over the bottom-left bar.
         '"' => &[I, B],
         '#' => &[G1, G2, I, L, B, E],
         '$' => &[A1, A2, F, G1, G2, C, D1, D2, I, L],
@@ -108,7 +108,7 @@ fn native_or_extended(c: char) -> Option<&'static [Segment]> {
         '.' => &[D1], // Half-width underscore: the DL1416 has no decimal point.
         '/' => &[J, M],
         // Digits (0x30..=0x39).
-        '0' => &[A1, A2, B, C, D1, D2, E, F],
+        '0' => &[A1, A2, B, C, D1, D2, E, F, J, M], // Slashed zero ("/" via J, M), distinct from 'O'.
         '1' => &[B, C],
         '2' => &[A1, A2, B, G1, G2, E, D1, D2],
         '3' => &[A1, A2, B, C, G1, G2, D1, D2],
