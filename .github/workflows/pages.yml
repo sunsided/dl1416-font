@@ -11,10 +11,11 @@ permissions:
   pages: write
   id-token: write
 
-# Allow one Pages deployment at a time; do not cancel a running one.
+# Run one Pages build at a time. A new push cancels an in-flight run, so two
+# runs never upload the "github-pages" artifact at once (that races the deploy).
 concurrency:
   group: pages
-  cancel-in-progress: false
+  cancel-in-progress: true
 
 jobs:
   deploy:
